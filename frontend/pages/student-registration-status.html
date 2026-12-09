@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e">
+  <meta name="description" content="Check your EHSA student registration status">
+  <title>Registration status | EHSA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/student.css">
+  <link rel="stylesheet" href="../css/registration.css">
+</head>
+<body class="student-login-page registration-page" data-registration-page="status">
+  <main class="registration-layout registration-status-layout">
+    <a class="student-brand registration-brand" href="../index.html" aria-label="EHSA home">
+      <span class="student-brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+      <span>EHSA<small>STUDENT PORTAL</small></span>
+    </a>
+    <section class="registration-card registration-status-card">
+      <p class="student-eyebrow">STUDENT SELF-SERVICE</p>
+      <h1>Registration status</h1>
+      <p class="student-subtitle">Sign in with your registration credentials to view the latest review outcome.</p>
+      <div class="student-alert student-alert-error student-hidden" id="status-error" role="alert"></div>
+      <form id="status-lookup-form" class="registration-fields registration-status-lookup" novalidate>
+        <label class="registration-field registration-field-wide">Roll number
+          <input name="rollNumber" type="text" autocomplete="username" maxlength="64" required>
+        </label>
+        <label class="registration-field registration-field-wide">Password
+          <input name="password" type="password" autocomplete="current-password" maxlength="128" required>
+        </label>
+        <button class="student-button student-button-primary registration-field-wide" type="submit">Check status <i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+      <section id="status-result" class="registration-status-result student-hidden" aria-live="polite">
+        <span class="registration-status-pill" id="status-pill"></span>
+        <h2 id="status-heading"></h2>
+        <p id="status-message"></p>
+        <a id="status-login-link" class="student-button student-button-primary student-hidden" href="student-login.html">Go to student sign in</a>
+      </section>
+      <form id="correction-form" class="student-hidden" novalidate>
+        <h2>Update requested details</h2>
+        <p class="registration-step-copy">Only personal and contact details can be changed here. Academic identifiers remain read-only.</p>
+        <div class="registration-fields">
+          <label class="registration-field registration-field-wide">Full name
+            <input name="fullName" type="text" maxlength="150" required>
+          </label>
+          <label class="registration-field">Date of birth
+            <input name="dateOfBirth" type="date" required>
+          </label>
+          <label class="registration-field">Gender
+            <select name="gender" required>
+              <option value="FEMALE">Female</option><option value="MALE">Male</option>
+              <option value="OTHER">Other</option><option value="PREFER_NOT_TO_SAY">Prefer not to say</option>
+            </select>
+          </label>
+          <label class="registration-field">Email address
+            <input name="email" type="email" maxlength="191" required>
+          </label>
+          <label class="registration-field">Mobile number
+            <input name="mobileNumber" type="tel" maxlength="20" required>
+          </label>
+          <label class="registration-field registration-field-wide">Address
+            <input name="address" type="text" maxlength="255" required>
+          </label>
+          <label class="registration-field">City
+            <input name="city" type="text" maxlength="100" required>
+          </label>
+          <label class="registration-field">State
+            <input name="state" type="text" maxlength="100" required>
+          </label>
+          <label class="registration-field">PIN code
+            <input name="pinCode" type="text" inputmode="numeric" pattern="\d{6}" maxlength="6" required>
+          </label>
+          <div class="registration-field registration-field-wide">
+            <label for="correction-photo">Replace profile photo <span class="registration-optional">Optional</span></label>
+            <input id="correction-photo" name="photo" type="file" accept="image/jpeg,image/png">
+          </div>
+          <div class="registration-field registration-field-wide">
+            <label for="correction-documents">Add supporting documents <span class="registration-optional">Optional</span></label>
+            <input id="correction-documents" name="documents" type="file" accept="image/jpeg,image/png,application/pdf" multiple>
+          </div>
+          <input type="hidden" name="rollNumber">
+          <input type="hidden" name="password">
+          <button class="student-button student-button-primary registration-field-wide" type="submit">Resubmit for review <i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+      </form>
+      <p class="registration-login-link"><a href="student-register.html">Create an account</a><span>·</span><a href="student-login.html">Student sign in</a></p>
+      <p class="student-login-foot">© 2026 EHSA · Govindrao Wanjari College of Engineering and Technology, Nagpur</p>
+    </section>
+  </main>
+  <script src="../js/registration.js"></script>
+</body>
+</html>

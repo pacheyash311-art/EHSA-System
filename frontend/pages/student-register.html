@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e">
+  <meta name="description" content="Create an EHSA student portal account">
+  <title>Student registration | EHSA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/student.css">
+  <link rel="stylesheet" href="../css/registration.css">
+</head>
+<body class="student-login-page registration-page" data-registration-page="register">
+  <main class="registration-layout">
+    <a class="student-brand registration-brand" href="../index.html" aria-label="EHSA home">
+      <span class="student-brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+      <span>EHSA<small>STUDENT PORTAL</small></span>
+    </a>
+    <section class="registration-card">
+      <p class="student-eyebrow">STUDENT SELF-SERVICE</p>
+      <h1>Create your student account</h1>
+      <p class="student-subtitle">Submit your details for review by the college administration.</p>
+      <div class="registration-notice" role="note">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>Student access starts after approval. Keep your roll number and password private.</span>
+      </div>
+      <div class="student-alert student-alert-error student-hidden" id="registration-error" role="alert"></div>
+      <ol class="registration-stepper" aria-label="Registration progress">
+        <li class="is-current" data-step-indicator="0"><span>1</span><small>Personal</small></li>
+        <li data-step-indicator="1"><span>2</span><small>Academic</small></li>
+        <li data-step-indicator="2"><span>3</span><small>Contact</small></li>
+        <li data-step-indicator="3"><span>4</span><small>Account</small></li>
+      </ol>
+      <form id="registration-form" novalidate>
+        <fieldset class="registration-step" data-step="0">
+          <legend>Personal details</legend>
+          <p class="registration-step-copy">Enter your details as they appear on your college records.</p>
+          <div class="registration-fields">
+            <label class="registration-field registration-field-wide">Full name
+              <input name="fullName" type="text" autocomplete="name" maxlength="150" required>
+            </label>
+            <label class="registration-field">Date of birth
+              <input name="dateOfBirth" type="date" autocomplete="bday" required>
+            </label>
+            <label class="registration-field">Gender
+              <select name="gender" required>
+                <option value="">Select gender</option>
+                <option value="FEMALE">Female</option>
+                <option value="MALE">Male</option>
+                <option value="OTHER">Other</option>
+                <option value="PREFER_NOT_TO_SAY">Prefer not to say</option>
+              </select>
+            </label>
+            <div class="registration-field registration-field-wide">
+              <label for="registration-photo">Profile photo <span class="registration-optional">Optional</span></label>
+              <div class="registration-upload">
+                <img id="registration-photo-preview" alt="Selected profile photo preview" class="student-hidden">
+                <span id="registration-photo-placeholder"><i class="fa-regular fa-image"></i></span>
+                <div><input id="registration-photo" name="photo" type="file" accept="image/jpeg,image/png"><small>JPEG or PNG, up to 5 MB. No photo? EHSA will use a neutral placeholder.</small></div>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="registration-step student-hidden" data-step="1">
+          <legend>Academic details</legend>
+          <p class="registration-step-copy">Provide your current enrollment information.</p>
+          <div class="registration-fields">
+            <label class="registration-field">Student ID
+              <input name="studentId" type="text" maxlength="50" autocomplete="off" required>
+            </label>
+            <label class="registration-field">Roll number
+              <input name="rollNumber" type="text" maxlength="64" autocomplete="off" required>
+            </label>
+            <label class="registration-field">Course
+              <input name="course" type="text" maxlength="100" value="Bachelor of Engineering" required>
+            </label>
+            <label class="registration-field">Branch
+              <select name="branchCode" required>
+                <option value="">Select branch</option>
+                <option value="CSE">Computer Science and Engineering</option>
+                <option value="AIML">Artificial Intelligence and Machine Learning</option>
+                <option value="IT">Information Technology</option>
+                <option value="DS">Data Science</option>
+                <option value="ENTC">Electronics and Telecommunication Engineering</option>
+                <option value="EE">Electrical Engineering</option>
+                <option value="ME">Mechanical Engineering</option>
+                <option value="CE">Civil Engineering</option>
+              </select>
+            </label>
+            <label class="registration-field">Academic year
+              <input name="academicYear" type="text" inputmode="numeric" placeholder="2026-27" pattern="\d{4}-\d{2}" maxlength="7" required>
+            </label>
+            <label class="registration-field">Current year
+              <select name="currentYear" required>
+                <option value="">Select year</option><option>First Year</option><option>Second Year</option>
+                <option>Third Year</option><option>Fourth Year</option>
+              </select>
+            </label>
+            <label class="registration-field">Semester
+              <select name="semester" required>
+                <option value="">Select semester</option>
+                <option value="1">Semester 1</option><option value="2">Semester 2</option>
+                <option value="3">Semester 3</option><option value="4">Semester 4</option>
+                <option value="5">Semester 5</option><option value="6">Semester 6</option>
+                <option value="7">Semester 7</option><option value="8">Semester 8</option>
+              </select>
+            </label>
+            <label class="registration-field">Division
+              <input name="division" type="text" maxlength="10" placeholder="A" required>
+            </label>
+            <label class="registration-field registration-field-wide">Academic session
+              <input name="academicSession" type="text" maxlength="20" placeholder="2026-27" required>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="registration-step student-hidden" data-step="2">
+          <legend>Contact details</legend>
+          <p class="registration-step-copy">Use a mobile number and email address you can access.</p>
+          <div class="registration-fields">
+            <label class="registration-field">Mobile number
+              <input name="mobileNumber" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" maxlength="20" required>
+            </label>
+            <label class="registration-field">Email address
+              <input name="email" type="email" autocomplete="email" maxlength="191" required>
+            </label>
+            <label class="registration-field registration-field-wide">Address
+              <input name="address" type="text" autocomplete="street-address" maxlength="255" required>
+            </label>
+            <label class="registration-field">City
+              <input name="city" type="text" autocomplete="address-level2" maxlength="100" required>
+            </label>
+            <label class="registration-field">State
+              <input name="state" type="text" autocomplete="address-level1" maxlength="100" required>
+            </label>
+            <label class="registration-field">PIN code
+              <input name="pinCode" type="text" inputmode="numeric" autocomplete="postal-code" pattern="\d{6}" maxlength="6" required>
+            </label>
+            <div class="registration-field registration-field-wide">
+              <label for="registration-documents">Supporting documents <span class="registration-optional">Optional</span></label>
+              <input id="registration-documents" name="documents" type="file" accept="image/jpeg,image/png,application/pdf" multiple>
+              <small class="registration-help" id="registration-document-list">Up to five JPEG, PNG or PDF files, 5 MB each. Imported student records must include at least one document for administrator verification.</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="registration-step student-hidden" data-step="3">
+          <legend>Create your account</legend>
+          <p class="registration-step-copy">Your password is securely hashed by the server and is never saved in browser storage.</p>
+          <div class="registration-fields">
+            <label class="registration-field registration-field-wide">Password
+              <input name="password" type="password" autocomplete="new-password" maxlength="128" required>
+              <small>Choose any non-empty password, up to 128 characters. Longer passwords are safer.</small>
+            </label>
+            <label class="registration-field registration-field-wide">Confirm password
+              <input name="confirmPassword" type="password" autocomplete="new-password" maxlength="128" required>
+            </label>
+            <label class="registration-terms registration-field-wide">
+              <input name="termsAccepted" type="checkbox" required>
+              <span>I confirm these details are accurate and agree to the college’s registration review process.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="registration-navigation">
+          <button class="student-button student-button-secondary" id="registration-previous" type="button" disabled><i class="fa-solid fa-arrow-left"></i> Previous</button>
+          <button class="student-button student-button-primary" id="registration-next" type="button">Continue <i class="fa-solid fa-arrow-right"></i></button>
+          <button class="student-button student-button-primary student-hidden" id="registration-submit" type="submit">Submit registration <i class="fa-solid fa-check"></i></button>
+        </div>
+      </form>
+      <section id="registration-success" class="registration-success student-hidden" tabindex="-1">
+        <span><i class="fa-solid fa-check"></i></span>
+        <p class="student-eyebrow">SUBMISSION RECEIVED</p>
+        <h2>Your registration is pending review</h2>
+        <p id="registration-success-copy">Your details have been saved securely. You can check your status using your roll number and password.</p>
+        <a class="student-button student-button-primary" href="student-registration-status.html">Check registration status</a>
+      </section>
+      <p class="registration-login-link">Already registered? <a href="student-login.html">Student sign in</a></p>
+      <p class="student-login-foot">© 2026 EHSA · Govindrao Wanjari College of Engineering and Technology, Nagpur</p>
+    </section>
+  </main>
+  <script src="../js/registration.js"></script>
+</body>
+</html>

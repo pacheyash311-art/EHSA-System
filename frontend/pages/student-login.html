@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e">
+  <meta name="description" content="Secure EHSA student examination portal sign in">
+  <title>Student sign in | EHSA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/student.css">
+  <link rel="stylesheet" href="../css/registration.css">
+</head>
+<body class="student-login-page" data-student-page="login">
+  <main class="student-login-layout">
+    <section class="student-login-brand">
+      <a class="student-brand" href="../index.html" aria-label="EHSA home">
+        <span class="student-brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span>EHSA<small>STUDENT PORTAL</small></span>
+      </a>
+      <div class="student-brand-copy">
+        <p class="student-eyebrow">YOUR EXAMINATION, IN FOCUS</p>
+        <h1>Prepare with<br>confidence.</h1>
+        <p>Your exam schedule, seating details and hall ticket, together in one secure place.</p>
+      </div>
+      <p class="student-brand-foot"><i class="fa-solid fa-lock"></i> Student access is protected by your institution.</p>
+    </section>
+
+    <section class="student-login-main">
+      <div class="student-login-card">
+        <a class="student-brand student-brand-mobile" href="../index.html" aria-label="EHSA home">
+          <span class="student-brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
+          <span>EHSA<small>STUDENT PORTAL</small></span>
+        </a>
+        <p class="student-eyebrow">STUDENT ACCESS</p>
+        <h2>Sign in to your portal</h2>
+        <p class="student-subtitle">Use the credentials issued by your institution.</p>
+
+        <div class="student-alert student-alert-error student-hidden" id="student-login-error" role="alert"></div>
+        <form class="student-form" id="student-login-form" novalidate>
+          <label for="roll-number">Roll number</label>
+          <div class="student-input-wrap"><i class="fa-regular fa-id-card"></i><input id="roll-number" name="rollNumber" type="text" autocomplete="username" placeholder="Enter your roll number" required maxlength="64"></div>
+
+          <label for="student-password">Password</label>
+          <div class="student-input-wrap student-password-wrap"><i class="fa-solid fa-lock"></i><input id="student-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="student-password-toggle" type="button" aria-label="Show password" data-password-toggle><i class="fa-regular fa-eye"></i></button></div>
+
+          <div class="student-login-options"><label class="student-check"><input type="checkbox" name="remember"> Keep me signed in</label><button class="student-link-button" type="button" data-forgot-open>Forgot password?</button></div>
+          <button class="student-button student-button-primary student-submit" type="submit"><span>Sign in securely</span><i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+        <p class="registration-login-link"><a href="student-register.html">Create a student account</a><span>·</span><a href="student-registration-status.html">Check registration status</a></p>
+
+        <form class="student-form student-forgot-form student-hidden" id="student-forgot-form" novalidate>
+          <p class="student-forgot-copy">Enter your roll number. If it is registered, your institution will provide password-reset instructions.</p>
+          <label for="forgot-roll-number">Roll number</label>
+          <div class="student-input-wrap"><i class="fa-regular fa-id-card"></i><input id="forgot-roll-number" name="rollNumber" type="text" autocomplete="username" placeholder="Enter your roll number" required maxlength="64"></div>
+          <div class="student-forgot-actions"><button class="student-button student-button-quiet" type="button" data-forgot-cancel>Back to sign in</button><button class="student-button student-button-primary" type="submit">Request instructions</button></div>
+        </form>
+
+        <div class="student-security-note"><i class="fa-solid fa-shield-halved"></i><span>Your password is verified by the EHSA server. This portal does not store it in your browser.</span></div>
+        <p class="student-login-foot">© 2026 EHSA · Examination Hall Seating Arrangement System</p>
+      </div>
+    </section>
+  </main>
+  <script src="../js/student.js"></script>
+</body>
+</html>

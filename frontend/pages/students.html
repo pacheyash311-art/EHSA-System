@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e">
+  <title>Student Management | EHSA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="students">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-scrim" data-close-sidebar></div>
+    <main class="main-area">
+      <header class="topbar" id="topbar"></header>
+      <div class="page-content">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">DIRECTORY</p>
+            <h1>Student management</h1>
+            <p class="muted">Manage student records using the EHSA database.</p>
+          </div>
+          <div class="heading-actions">
+            <a class="button button-secondary" href="/api/admin/students/import-template.xlsx">
+              <i class="fa-solid fa-file-arrow-down"></i> Excel template
+            </a>
+            <button class="button button-secondary" type="button" id="student-export-all">
+              <i class="fa-solid fa-download"></i> Export all
+            </button>
+            <button class="button button-secondary" type="button" id="student-export-filtered">
+              <i class="fa-solid fa-filter"></i> Export filtered
+            </button>
+            <button class="button button-secondary" type="button" id="student-export-selected" disabled>
+              <i class="fa-regular fa-square-check"></i> Export selected
+            </button>
+            <label class="button button-secondary import-button">
+              <i class="fa-solid fa-arrow-up-from-bracket"></i> Upload Excel / CSV
+              <input id="student-import" type="file" accept=".xlsx,.xls,.csv" hidden>
+            </label>
+            <label class="button button-secondary import-button">
+              <i class="fa-solid fa-file-pdf"></i> Upload PDF
+              <input id="student-pdf-import" type="file" accept=".pdf,application/pdf" hidden>
+            </label>
+            <button class="button button-primary" type="button" data-action="add-student">
+              <i class="fa-solid fa-plus"></i> Add student
+            </button>
+          </div>
+        </section>
+
+        <section class="metrics-grid compact-metrics" aria-label="Student directory statistics">
+          <article class="metric-card">
+            <p class="metric-label">Total students</p>
+            <div class="metric-value" id="student-count">—</div>
+            <p class="metric-foot">Records in the database</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-label">Branches</p>
+            <div class="metric-value" id="branch-count">—</div>
+            <p class="metric-foot">Configured academic branches</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-label">Active students</p>
+            <div class="metric-value" id="active-count">—</div>
+            <p class="metric-foot">Accounts currently enabled</p>
+          </article>
+        </section>
+
+        <section class="panel student-import-panel hidden" id="student-import-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Student file import</h2>
+              <p class="muted" id="student-import-file-summary">Choose a file to preview.</p>
+            </div>
+            <button class="row-action" type="button" id="student-import-close" aria-label="Close import preview">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <div class="student-import-mapping">
+            <div>
+              <h3>Map file columns</h3>
+              <p class="muted">Confirm the detected columns, then refresh the preview.</p>
+              <p class="muted">PDF files must contain selectable text; scanned or image-only PDFs are not supported.</p>
+            </div>
+            <div class="student-import-mapping-grid" id="student-import-mapping"></div>
+            <button class="button button-secondary" type="button" id="student-import-refresh">
+              <i class="fa-solid fa-rotate"></i> Refresh preview
+            </button>
+          </div>
+          <div class="student-import-summary" id="student-import-summary" aria-live="polite"></div>
+          <div class="table-wrap">
+            <table class="student-import-table">
+              <thead>
+                <tr><th>FILE ROW</th><th>STUDENT</th><th>ROLL NUMBER</th><th>BRANCH</th><th>RESULT</th><th>ISSUES</th><th>ACTIONS</th></tr>
+              </thead>
+              <tbody id="student-import-rows"></tbody>
+            </table>
+          </div>
+          <div class="student-import-footer">
+            <p class="muted">Imported accounts remain pending, inactive, and password-less until the existing secure setup and approval process is completed.</p>
+            <button class="button button-primary" type="button" id="student-import-commit" disabled>
+              <i class="fa-solid fa-database"></i> Import valid records
+            </button>
+          </div>
+        </section>
+
+        <section class="panel student-import-history">
+          <div class="panel-heading">
+            <div>
+              <h2>Import history</h2>
+              <p class="muted">Recent student imports and downloadable error reports.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>FILE</th><th>IMPORTED AT</th><th>ADMIN</th><th>TOTAL</th><th>IMPORTED</th><th>DUPLICATES</th><th>FAILED</th><th>REPORT</th></tr>
+              </thead>
+              <tbody id="student-import-history-rows"></tbody>
+            </table>
+          </div>
+          <div class="table-empty hidden" id="student-import-history-empty"><p>No imports have been recorded.</p></div>
+        </section>
+
+        <section class="panel data-panel">
+          <div class="panel-heading table-toolbar student-toolbar">
+            <div>
+              <h2>Student directory</h2>
+              <p class="muted" id="student-result-summary">Loading student records…</p>
+            </div>
+            <div class="student-filters">
+              <label class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="student-search" type="search" placeholder="Search name or roll number" autocomplete="off">
+              </label>
+              <select id="student-branch-filter" aria-label="Filter by branch">
+                <option value="">All branches</option>
+              </select>
+              <select id="student-semester-filter" aria-label="Filter by semester">
+                <option value="">All semesters</option>
+                <option value="1">Semester 1</option><option value="2">Semester 2</option>
+                <option value="3">Semester 3</option><option value="4">Semester 4</option>
+                <option value="5">Semester 5</option><option value="6">Semester 6</option>
+                <option value="7">Semester 7</option><option value="8">Semester 8</option>
+              </select>
+              <select id="student-academic-year-filter" aria-label="Filter by academic year">
+                <option value="">All academic years</option>
+                <option value="2024-25">2024-25</option>
+                <option value="2025-26">2025-26</option>
+                <option value="2026-27">2026-27</option>
+              </select>
+              <select id="student-division-filter" aria-label="Filter by division">
+                <option value="">All divisions</option><option value="A">Division A</option>
+                <option value="B">Division B</option>
+              </select>
+              <select id="student-status-filter" aria-label="Filter by account status">
+                <option value="">All statuses</option><option value="ACTIVE">Active</option>
+                <option value="INACTIVE">Inactive</option>
+              </select>
+              <select id="student-registration-status-filter" aria-label="Filter by registration status">
+                <option value="">All registration statuses</option>
+                <option value="PENDING">Pending</option>
+                <option value="APPROVED">Approved</option>
+                <option value="REJECTED">Rejected</option>
+                <option value="CORRECTION_REQUIRED">Correction required</option>
+              </select>
+              <select id="student-sort" aria-label="Sort students">
+                <option value="roll_number:asc">Roll number (A-Z)</option>
+                <option value="roll_number:desc">Roll number (Z-A)</option>
+                <option value="name:asc">Name (A-Z)</option>
+                <option value="name:desc">Name (Z-A)</option>
+              </select>
+            </div>
+          </div>
+          <div class="branch-stat-list" id="branch-stat-list" aria-label="Branch-wise student counts"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th><input type="checkbox" id="student-select-all" aria-label="Select all students on this page"></th><th>STUDENT FULL NAME</th><th>ROLL NUMBER</th><th>DATE OF BIRTH</th><th>BRANCH</th><th>SEMESTER</th><th>DIVISION</th><th>STATUS</th><th>ACTIONS</th></tr>
+              </thead>
+              <tbody id="students-table"></tbody>
+            </table>
+          </div>
+          <div class="table-empty hidden" id="students-empty"><i class="fa-regular fa-folder-open"></i><p>No students match these filters.</p></div>
+          <div class="student-pagination">
+            <span id="student-page-label">Page —</span>
+            <div>
+              <button class="button button-secondary" type="button" id="student-prev" disabled>Previous</button>
+              <button class="button button-secondary" type="button" id="student-next" disabled>Next</button>
+            </div>
+          </div>
+        </section>
+        <footer class="page-footer">EHSA <span>·</span> Govindrao Wanjari College of Engineering and Technology, Nagpur <span class="footer-right">Student data served by Flask API</span></footer>
+      </div>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <script src="../js/app.js"></script>
+  <script src="../js/students.js"></script>
+</body>
+</html>
