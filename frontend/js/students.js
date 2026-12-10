@@ -43,6 +43,12 @@
     table.innerHTML = students.map(function (student) {
       const initials = String(student.fullName || "?").trim().split(/\s+/).slice(0, 2)
         .map(function (part) { return part.charAt(0); }).join("").toUpperCase();
+      const registrationStatus = String(student.registrationStatus || "").toUpperCase();
+      const acceptAction = ["PENDING", "CORRECTION_REQUIRED"].includes(registrationStatus)
+        ? "<button class=\"button button-primary student-accept-button\" type=\"button\" data-student-approve=\"" +
+          student.id + "\" aria-label=\"Accept registration for " + EHSA.escapeHtml(student.fullName) +
+          "\"><i class=\"fa-solid fa-check\"></i> Accept</button>"
+        : "";
       return "<tr><td><input type=\"checkbox\" data-student-select=\"" + student.id +
         "\" aria-label=\"Select " + EHSA.escapeHtml(student.fullName) + "\"" +
         (selectedStudentIds.has(student.id) ? " checked" : "") + "></td>" +
@@ -56,7 +62,7 @@
         "<td>" + EHSA.escapeHtml(student.division) + "</td>" +
         "<td><span class=\"status-pill " + EHSA.statusClass(student.accountStatus) + "\">" +
         EHSA.escapeHtml(student.accountStatus) + "</span></td>" +
-        "<td><div class=\"row-actions\"><button class=\"row-action\" type=\"button\" data-student-view=\"" +
+        "<td><div class=\"row-actions\">" + acceptAction + "<button class=\"row-action\" type=\"button\" data-student-view=\"" +
         student.id + "\" aria-label=\"View student\"><i class=\"fa-solid fa-eye\"></i></button>" +
         "<button class=\"row-action\" type=\"button\" data-student-edit=\"" +
         student.id + "\" aria-label=\"Edit student\"><i class=\"fa-solid fa-pen\"></i></button>" +
@@ -406,6 +412,30 @@
       });
   }
 
+  async function acceptStudentRegistration(student, button) {
+    if (!window.confirm(
+      "Accept the registration for " + student.fullName + " (" + student.rollNumber +
+      ")? This enables the student's account. Submitted documents must be verified and secure account setup must be complete."
+    )) return;
+    button.disabled = true;
+    try {
+      const result = await api("/api/admin/registrations/" + student.id + "/decision", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "APPROVE", reason: "" })
+      });
+      const smsStatus = result.sms && result.sms.status
+        ? " SMS status: " + result.sms.status + "."
+        : "";
+      EHSA.toast("Registration accepted." + smsStatus);
+      await Promise.all([loadStudents(), loadStats()]);
+    } catch (error) {
+      EHSA.toast(error.message, "error");
+    } finally {
+      button.disabled = false;
+    }
+  }
+
   search.addEventListener("input", function () {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(function () { page = 1; loadStudents(); }, 250);
@@ -547,11 +577,16 @@
     const view = event.target.closest("[data-student-view]");
     const edit = event.target.closest("[data-student-edit]");
     const deactivate = event.target.closest("[data-student-deactivate]");
+    const approve = event.target.closest("[data-student-approve]");
     const importEdit = event.target.closest("[data-import-edit]");
     const importToggle = event.target.closest("[data-import-toggle]");
     if (view) viewStudent(students.find(function (student) { return student.id === Number(view.dataset.studentView); }));
     if (edit) openStudentForm(students.find(function (student) { return student.id === Number(edit.dataset.studentEdit); }));
     if (deactivate) deactivateStudent(students.find(function (student) { return student.id === Number(deactivate.dataset.studentDeactivate); }));
+    if (approve) acceptStudentRegistration(
+      students.find(function (student) { return student.id === Number(approve.dataset.studentApprove); }),
+      approve
+    );
     if (importEdit) editImportRow(Number(importEdit.dataset.importEdit));
     if (importToggle && importPreview) {
       const row = importPreview.rows.find(function (item) {
